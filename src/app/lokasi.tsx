@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { StyleSheet, View, SectionList, ActivityIndicator, RefreshControl } from 'react-native';
+import { StyleSheet, View, SectionList, ActivityIndicator, RefreshControl, TouchableOpacity, Alert } from 'react-native';
 import { initializeApp } from 'firebase/app';
-import { getDatabase, ref, onValue } from 'firebase/database';
+import { getDatabase, ref, onValue, remove } from 'firebase/database';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import FontAwesome6 from '@react-native-vector-icons/fontawesome6';
 
 
 // Your web app's Firebase configuration
@@ -84,6 +85,28 @@ export default function LokasiScreen() {
         );
     }
 
+    // Delete = fuction untuk menghapus data 
+    const handleDelete = (id) => {
+        Alert.alert(
+            "Hapus Lokasi",
+            "Apakah Anda yakin ingin menghapus lokasi ini?",
+            [
+                {
+                    text: "Batal",
+                    style: "cancel"
+                },
+                {
+                    text: "Hapus",
+                    onPress: () => {
+                        const pointRef = ref(db, `points/${id}`);
+                        remove(pointRef);
+                    },
+                    style: "destructive"
+                }
+            ]
+        );
+    };
+
 
     return (
         <View style={styles.container}>
@@ -92,10 +115,17 @@ export default function LokasiScreen() {
                     sections={sections}
                     keyExtractor={(item) => item.id}
                     renderItem={({ item }) => (
+                        <View style={styles.viewItem}>
                         <View style={styles.item}>
                             <ThemedText style={styles.itemName}>{item.name}</ThemedText>
                             <ThemedText style={styles.itemData}>{item.description}</ThemedText>
                             <ThemedText style={styles.itemData}>{item.coordinates}</ThemedText>
+                        </View>
+                        <View>
+                                <TouchableOpacity onPress={() => handleDelete(item.id)} style={styles.deleteButton}>
+                                    <FontAwesome6 name="trash" size={24} iconStyle="solid" color="#f00" />
+                                </TouchableOpacity>
+                            </View>
                         </View>
                     )}
                     renderSectionHeader={({ section: { title } }) => (
@@ -147,4 +177,14 @@ const styles = StyleSheet.create({
         color: '#ffffffff',
         padding: 16,
     },
+    deleteButton: {
+        padding: 5,
+        marginRight: 16,
+    },
+    viewItem: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+
 });

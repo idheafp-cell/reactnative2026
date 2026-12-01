@@ -21,20 +21,39 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="lokasi">
-        <NativeTabs.Trigger.Label>Data Mahasiswa</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Data Lokasi</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           src={require('@/assets/images/tabIcons/location-pin-solid.png')}
           renderingMode="template"
         />
       </NativeTabs.Trigger>
 
+      <NativeTabs.Trigger name="gmap">
+        <NativeTabs.Trigger.Label>Gmaps Lokasi</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          src={require('@/assets/images/tabIcons/map-location-solid.png')}
+          renderingMode="template"
+        />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="mapwebview">
+        <NativeTabs.Trigger.Label>Peta Lokasi</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          src={require('@/assets/images/tabIcons/map-location-solid.png')}
+          renderingMode="template"
+        />
+      </NativeTabs.Trigger>
+
       <NativeTabs.Trigger name="forminputlocation">
-        <NativeTabs.Trigger.Label>Tambah Data</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Tambah Data Lokasi</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           src={require('@/assets/images/tabIcons/location-crosshairs-solid.png')}
           renderingMode="template"
         />
       </NativeTabs.Trigger>
+
+      
+
 
     </NativeTabs>
   );
