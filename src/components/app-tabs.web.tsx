@@ -10,12 +10,15 @@ import { SymbolView } from 'expo-symbols';
 import { Pressable, useColorScheme, View, StyleSheet } from 'react-native';
 
 import { Colors, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useAuth } from '@/lib/auth-context';
 
 import { ExternalLink } from './external-link';
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
 
 export default function AppTabs() {
+  const { user } = useAuth();
+
   return (
     <Tabs>
       <TabSlot style={{ height: '100%' }} />
@@ -24,9 +27,17 @@ export default function AppTabs() {
           <TabTrigger name="home" href="/" asChild>
             <TabButton>Home</TabButton>
           </TabTrigger>
-          <TabTrigger name="explore" href="/explore" asChild>
-            <TabButton>Explore</TabButton>
+          <TabTrigger name="lokasi" href="/lokasi" asChild>
+            <TabButton>Daftar</TabButton>
           </TabTrigger>
+          <TabTrigger name="gmap" href="/gmap" asChild>
+            <TabButton>Peta</TabButton>
+          </TabTrigger>
+          {user && (
+            <TabTrigger name="forminputlocation" href="/forminputlocation" asChild>
+              <TabButton>Tambah</TabButton>
+            </TabTrigger>
+          )}
         </CustomTabList>
       </TabList>
     </Tabs>
@@ -55,7 +66,7 @@ export function CustomTabList(props: TabListProps) {
     <View {...props} style={styles.tabListContainer}>
       <ThemedView type="backgroundElement" style={styles.innerContainer}>
         <ThemedText type="smallBold" style={styles.brandText}>
-           PGPBL
+           Jelajah Event
         </ThemedText>
 
         {props.children}
